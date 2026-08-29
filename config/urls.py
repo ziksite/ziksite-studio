@@ -17,6 +17,11 @@ urlpatterns = [
         TemplateView.as_view(template_name="public/data_deletion.html"),
         name="data_deletion",
     ),
+    path(
+        "uninstall/",
+        TemplateView.as_view(template_name="public/uninstall.html"),
+        name="uninstall",
+    ),
     path("accounts/", include("apps.accounts.urls")),
     path("accounts/", include("allauth.urls")),
     path("organizations/", include("apps.organizations.urls")),
