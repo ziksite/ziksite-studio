@@ -2,6 +2,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from django.views.generic import TemplateView
 
 from apps.accounts.views import health_check
 from apps.api.api import api as agent_api
@@ -10,6 +11,12 @@ from apps.oauth_server import views as oauth_views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", health_check, name="health_check"),
+    path("privacy/", TemplateView.as_view(template_name="public/privacy.html"), name="privacy"),
+    path(
+        "data-deletion/",
+        TemplateView.as_view(template_name="public/data_deletion.html"),
+        name="data_deletion",
+    ),
     path("accounts/", include("apps.accounts.urls")),
     path("accounts/", include("allauth.urls")),
     path("organizations/", include("apps.organizations.urls")),
