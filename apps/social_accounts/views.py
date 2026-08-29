@@ -108,7 +108,12 @@ def _build_redirect_uri(request, platform):
     from django.urls import reverse
 
     url_slug = to_url_slug(platform)
-    return request.build_absolute_uri(reverse("social_accounts:oauth_callback", kwargs={"platform": url_slug}))
+    callback_path = reverse("social_accounts:oauth_callback", kwargs={"platform": url_slug})
+
+    # Use the configured canonical public URL instead of the request host.  A
+    # request may reach Railway through its generated domain, but OAuth
+    # providers require the redirect URI to exactly match the registered URL.
+    return f"{settings.APP_URL.rstrip('/')}{callback_path}"
 
 
 def _sign_state(workspace_id, platform, user_id, nonce):
